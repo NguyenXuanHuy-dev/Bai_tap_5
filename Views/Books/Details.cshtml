@@ -1,0 +1,125 @@
+@model baitapbuoi5.Models.Book
+
+@{
+    ViewData["Title"] = Model.Title;
+    var viCulture = new System.Globalization.CultureInfo("vi-VN");
+    var priceFormatted = Model.Price.HasValue ? Model.Price.Value.ToString("N0", viCulture) + " đ" : "Liên hệ";
+    var originalPriceFormatted = Model.Price.HasValue ? (Model.Price.Value * 1.3m).ToString("N0", viCulture) + " đ" : "";
+}
+
+<div class="container py-4">
+    <!-- Breadcrumbs -->
+    <nav aria-label="breadcrumb" class="mb-4">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a asp-action="Index" class="text-decoration-none">Trang Chủ</a></li>
+            <li class="breadcrumb-item"><a asp-action="Index" class="text-decoration-none">Sách</a></li>
+            <li class="breadcrumb-item active" aria-current="page">@Model.Title</li>
+        </ol>
+    </nav>
+
+    <!-- Fahasa Details Box -->
+    <div class="card p-4 shadow-sm border-0" style="background-color: #ffffff; border: 1px solid #e0e0e0; border-radius: 8px;">
+        <div class="row">
+            <!-- Left Side: Book Cover Image -->
+            <div class="col-md-4 text-center d-flex align-items-center justify-content-center border-end mb-4 mb-md-0" style="min-height: 320px;">
+                @if (!string.IsNullOrEmpty(Model.Image))
+                {
+                    <img src="@Model.Image" alt="@Model.Title" class="img-fluid" style="max-height: 380px; box-shadow: 0 10px 20px rgba(0,0,0,0.08); border-radius: 4px; border: 1px solid #eee;" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1543002588-bfa74002ed7e?auto=format&fit=crop&q=80&w=400';" />
+                }
+                else
+                {
+                    <div class="p-5 bg-light rounded text-secondary text-center w-100 h-100 d-flex flex-column align-items-center justify-content-center" style="border: 1px dashed #ccc;">
+                        <span class="fs-1">📖</span>
+                        <span class="mt-2 text-muted">Chưa có ảnh bìa</span>
+                    </div>
+                }
+            </div>
+
+            <!-- Right Side: Details Info -->
+            <div class="col-md-8 ps-md-4">
+                <!-- Book Title -->
+                <h1 class="font-heading mb-3 text-dark fw-bold" style="font-size: 1.65rem; line-height: 1.4;">
+                    @Model.Title
+                </h1>
+
+                <!-- Metadata Row 1 -->
+                <div class="row g-2 mb-2 text-dark" style="font-size: 0.92rem;">
+                    <div class="col-6">
+                        <strong>Nhà cung cấp:</strong> <span class="text-primary fw-semibold">NXB Trẻ</span>
+                    </div>
+                    <div class="col-6">
+                        <strong>Tác giả:</strong> <span class="fw-semibold">@(Model.Author ?? "Chưa rõ")</span>
+                    </div>
+                </div>
+
+                <!-- Metadata Row 2 -->
+                <div class="row g-2 mb-3 text-dark" style="font-size: 0.92rem;">
+                    <div class="col-6">
+                        <strong>Nhà xuất bản:</strong> <span class="fw-semibold">NXB Trẻ</span>
+                    </div>
+                    <div class="col-6">
+                        <strong>Thể loại:</strong> <span class="text-info fw-semibold">@(Model.Category?.CategoryName ?? "Chưa rõ")</span>
+                    </div>
+                </div>
+
+                <!-- Review Rating Stars -->
+                <div class="d-flex align-items-center mb-3">
+                    <div class="text-warning me-2" style="letter-spacing: 2px;">⭐⭐⭐⭐⭐</div>
+                    <span class="text-muted" style="font-size: 0.88rem;">(79 đánh giá)</span>
+                </div>
+
+                <!-- Price Section -->
+                <div class="p-3 mb-4 rounded-3 d-flex align-items-center flex-wrap gap-3" style="background-color: #fafafa; border: 1px solid #f0f0f0;">
+                    <span class="fw-bold text-danger font-heading m-0" style="font-size: 1.8rem;">
+                        @priceFormatted
+                    </span>
+                    @if (Model.Price.HasValue)
+                    {
+                        <span class="text-muted text-decoration-line-through" style="font-size: 1.05rem;">
+                            @originalPriceFormatted
+                        </span>
+                        <span class="badge bg-danger text-white px-2 py-1 rounded" style="font-size: 0.85rem; font-weight: 700;">
+                            -23%
+                        </span>
+                    }
+                </div>
+
+                <!-- Delivery & Exchange Policies -->
+                <div class="mb-4 text-dark" style="font-size: 0.92rem; border-top: 1px solid #f0f0f0; border-bottom: 1px solid #f0f0f0; padding: 12px 0;">
+                    <div class="mb-2">
+                        <strong>Thời gian giao hàng:</strong> <span class="text-muted">Giao hàng đến </span> <a href="#" class="text-primary text-decoration-underline">Thay đổi</a>
+                    </div>
+                    <div>
+                        <strong>Chính sách đổi trả:</strong> <span class="text-muted">Đổi trả sản phẩm trong 30 ngày </span> <a href="#" class="text-primary text-decoration-underline">Xem thêm</a>
+                    </div>
+                </div>
+
+                <!-- Quantity Selector -->
+                <div class="d-flex align-items-center gap-3 mb-4">
+                    <span class="fw-semibold text-dark" style="font-size: 0.95rem;">Số lượng:</span>
+                    <div class="input-group" style="width: 120px;">
+                        <button class="btn btn-outline-secondary py-1 px-3" type="button" style="border-radius: 4px 0 0 4px; font-weight: bold;">-</button>
+                        <input type="text" class="form-control text-center py-1 px-0" value="1" readonly style="font-weight: bold; background-color: #fff;" />
+                        <button class="btn btn-outline-secondary py-1 px-3" type="button" style="border-radius: 0 4px 4px 0; font-weight: bold;">+</button>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="d-flex gap-3 flex-wrap mb-4">
+                    <button class="btn btn-outline-danger px-4 py-2.5 d-inline-flex align-items-center gap-2 fw-semibold" style="border: 2px solid #dc3545; border-radius: 4px; color: #dc3545; background-color: transparent;">
+                        🛒 Thêm vào giỏ hàng
+                    </button>
+                    <button class="btn btn-danger px-5 py-2.5 fw-semibold" style="background-color: #c92127; border-color: #c92127; border-radius: 4px;">
+                        Mua ngay
+                    </button>
+                </div>
+
+                <!-- Admin Action buttons -->
+                <div class="border-top pt-3 d-flex gap-2">
+                    <a asp-action="Index" class="btn btn-sm btn-secondary px-3">Quay lại</a>
+                    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-sm btn-outline-primary px-3">Sửa thông tin</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,86 @@
+@model baitapbuoi5.Models.Book
+
+@{
+    ViewData["Title"] = "Chỉnh sửa sách";
+}
+
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <!-- Breadcrumbs -->
+            <nav aria-label="breadcrumb" class="mb-4">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a asp-action="Index" class="text-decoration-none">Quản lý sách</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Chỉnh sửa sách</li>
+                </ol>
+            </nav>
+
+            <div class="form-card">
+                <div class="text-center mb-4">
+                    <h2 class="font-heading text-dark fw-bold">✏️ Chỉnh Sửa Thông Tin Sách</h2>
+                    <p class="text-muted">Cập nhật các trường thông tin của cuốn sách dưới đây.</p>
+                </div>
+
+                <form asp-action="Edit">
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger mb-4 rounded" role="alert"></div>
+                    <input type="hidden" asp-for="Id" />
+
+                    <div class="row">
+                        <!-- Left column -->
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="Title" class="form-label">Tiêu đề sách <span class="text-danger">*</span></label>
+                            <input asp-for="Title" class="form-control" placeholder="Ví dụ: Lập Trình C# Cơ Bản" />
+                            <span asp-validation-for="Title" class="text-danger small"></span>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="Author" class="form-label">Tác giả</label>
+                            <input asp-for="Author" class="form-control" placeholder="Ví dụ: Nguyễn Văn A" />
+                            <span asp-validation-for="Author" class="text-danger small"></span>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="Price" class="form-label">Giá sách (VNĐ)</label>
+                            <input asp-for="Price" type="number" step="1000" class="form-control" placeholder="Ví dụ: 150000" />
+                            <span asp-validation-for="Price" class="text-danger small"></span>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="CategoryId" class="form-label">Danh mục sách <span class="text-danger">*</span></label>
+                            <select asp-for="CategoryId" class="form-select" asp-items="ViewBag.CategoryId">
+                                <option value="">-- Chọn danh mục --</option>
+                            </select>
+                            <span asp-validation-for="CategoryId" class="text-danger small"></span>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Image" class="form-label">Đường dẫn ảnh bìa (Image URL)</label>
+                        <input asp-for="Image" class="form-control" placeholder="Ví dụ: https://example.com/cover.jpg" />
+                        <span asp-validation-for="Image" class="text-danger small"></span>
+                        <div class="form-text text-muted small">Nhập link ảnh (ví dụ từ Unsplash) để hiển thị bìa sách đẹp mắt.</div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label asp-for="Description" class="form-label">Mô tả tóm tắt</label>
+                        <textarea asp-for="Description" rows="4" class="form-control" placeholder="Nhập tóm tắt nội dung cuốn sách hoặc ghi chú tại đây..."></textarea>
+                        <span asp-validation-for="Description" class="text-danger small"></span>
+                    </div>
+
+                    <div class="border-top pt-4 d-flex gap-2 justify-content-end">
+                        <a asp-action="Index" class="btn btn-secondary px-4">Huỷ bỏ</a>
+                        <button type="submit" class="btn btn-primary px-4" style="background: linear-gradient(135deg, var(--brand-primary), var(--brand-secondary)); border: none;">
+                            💾 Cập nhật
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
